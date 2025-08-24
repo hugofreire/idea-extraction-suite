@@ -17,7 +17,7 @@ export type GoogleTrendsResult = z.infer<typeof GoogleTrendsResultSchema>;
 const TrendsResponseSchema = z.array(GoogleTrendsResultSchema);
 
 // Configuration  
-const TRENDS_TOOL_PATH = '../../../tools/google-ads/google-ads-trends.js';
+const TRENDS_TOOL_PATH = '../../../market-research/src/google-ads-trends.js';
 const REQUEST_TIMEOUT = 30000; // 30 seconds
 const DEFAULT_GEO_TARGET = '2840'; // US
 

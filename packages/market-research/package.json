@@ -14,10 +14,10 @@
   },
   "dependencies": {
     "@idea-extraction/shared": "workspace:*",
-    "google-ads-api": "^17.0.0",
-    "googleapis": "^142.0.0", 
     "dayjs": "^1.11.13",
     "dotenv": "^16.4.7",
+    "google-ads-api": "^20.0.1",
+    "googleapis": "^140.0.1",
     "open": "^10.1.0"
   },
   "devDependencies": {

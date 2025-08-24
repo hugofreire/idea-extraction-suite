@@ -2,28 +2,17 @@ import 'dotenv/config';
 import { GoogleAdsApi, enums } from 'google-ads-api';
 import dayjs from 'dayjs';
 
-function checkEnvironmentVariables() {
-  const {
-    GOOGLE_ADS_CLIENT_ID,
-    GOOGLE_ADS_CLIENT_SECRET,
-    GOOGLE_ADS_REFRESH_TOKEN,
-    GOOGLE_ADS_DEV_TOKEN,
-    GOOGLE_ADS_CUST_ID,
-    LOGIN_CUSTOMER_ID, // Optional: for manager accounts
-  } = process.env;
+const {
+  GOOGLE_ADS_CLIENT_ID,
+  GOOGLE_ADS_CLIENT_SECRET,
+  GOOGLE_ADS_REFRESH_TOKEN,
+  GOOGLE_ADS_DEV_TOKEN,
+  GOOGLE_ADS_CUST_ID,
+  LOGIN_CUSTOMER_ID, // Optional: for manager accounts
+} = process.env;
 
-  if (!GOOGLE_ADS_DEV_TOKEN || !GOOGLE_ADS_CLIENT_ID || !GOOGLE_ADS_CLIENT_SECRET || !GOOGLE_ADS_REFRESH_TOKEN || !GOOGLE_ADS_CUST_ID) {
+if (!GOOGLE_ADS_DEV_TOKEN || !GOOGLE_ADS_CLIENT_ID || !GOOGLE_ADS_CLIENT_SECRET || !GOOGLE_ADS_REFRESH_TOKEN || !GOOGLE_ADS_CUST_ID) {
     throw new Error('Missing required environment variables. Check your .env file.');
-  }
-
-  return {
-    GOOGLE_ADS_CLIENT_ID,
-    GOOGLE_ADS_CLIENT_SECRET,
-    GOOGLE_ADS_REFRESH_TOKEN,
-    GOOGLE_ADS_DEV_TOKEN,
-    GOOGLE_ADS_CUST_ID,
-    LOGIN_CUSTOMER_ID
-  };
 }
 
 /**
@@ -32,13 +21,6 @@ function checkEnvironmentVariables() {
  * @param {string[]} geoIds  – optional Google geo-target IDs (e.g. ['2840'] for US)
  */
 export async function keywordTrend(kw, geoIds = []) {
-  const {
-    GOOGLE_ADS_CLIENT_ID,
-    GOOGLE_ADS_CLIENT_SECRET, 
-    GOOGLE_ADS_DEV_TOKEN,
-    GOOGLE_ADS_CUST_ID,
-    LOGIN_CUSTOMER_ID
-  } = checkEnvironmentVariables();
 
   const client = new GoogleAdsApi({
     client_id: GOOGLE_ADS_CLIENT_ID,
@@ -90,4 +72,4 @@ if (import.meta.url.endsWith(process.argv[1]) || import.meta.url.endsWith(proces
       console.error("Failed to fetch keyword trends.");
       process.exit(1);
     }
-} 
+}
