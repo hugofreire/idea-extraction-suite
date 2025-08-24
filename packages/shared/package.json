@@ -1,0 +1,26 @@
+{
+  "name": "@idea-extraction/shared",
+  "version": "0.1.0",
+  "description": "Shared types, utilities and schemas for idea-extraction-suite",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "keywords": [
+    "shared",
+    "types",
+    "utilities",
+    "schemas"
+  ],
+  "author": "idea-extraction-suite",
+  "license": "MIT"
+}

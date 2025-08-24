@@ -1,0 +1,28 @@
+{
+  "name": "@idea-extraction/web-viewer",
+  "version": "0.1.0",
+  "description": "Web viewer for business ideas extracted from books",
+  "scripts": {
+    "dev": "npm-run-all --parallel backend frontend",
+    "backend": "cd backend && npm run dev",
+    "frontend": "cd frontend && npm run dev", 
+    "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "build": "cd frontend && npm run build",
+    "start": "cd backend && npm start",
+    "test": "echo \"Testing both frontend and backend\" && cd backend && npm test && cd ../frontend && npm test"
+  },
+  "dependencies": {
+    "@idea-extraction/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "npm-run-all": "^4.1.5"
+  },
+  "keywords": [
+    "web-viewer",
+    "business-ideas",
+    "react",
+    "express"
+  ],
+  "author": "idea-extraction-suite",
+  "license": "MIT"
+}

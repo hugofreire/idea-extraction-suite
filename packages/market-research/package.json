@@ -1,0 +1,35 @@
+{
+  "name": "@idea-extraction/market-research",
+  "version": "0.1.0",
+  "description": "Market research tools including Google Ads API integration",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "keyword-trend": "./bin/keyword-trend.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "echo \"Testing keyword trend API\" && node bin/keyword-trend.js \"test\"",
+    "dev": "node --watch src/google-ads-trends.js"
+  },
+  "dependencies": {
+    "@idea-extraction/shared": "workspace:*",
+    "google-ads-api": "^17.0.0",
+    "googleapis": "^142.0.0", 
+    "dayjs": "^1.11.13",
+    "dotenv": "^16.4.7",
+    "open": "^10.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "keywords": [
+    "google-ads",
+    "market-research",
+    "keyword-trends",
+    "api"
+  ],
+  "author": "idea-extraction-suite",
+  "license": "MIT"
+}
